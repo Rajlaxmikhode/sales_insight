@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Insight</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Sales Insight</h1>
+    <p>Sales and Inventory Management System</p>
+</header>
+
+<main>
+
+    <h2>Sales Revenue Overview</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Today's Revenue</h3>
+            <h2>{{DAILY}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>This Week</h3>
+            <h2>{{WEEKLY}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>This Month</h3>
+            <h2>{{MONTHLY}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>This Year</h3>
+            <h2>{{YEARLY}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2>{{ORDERS}}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <h2>{{CUSTOMER_COUNT}}</h2>
+        </div>
+
+    </div>
+
+
+    <section>
+        <h2>Add Customer</h2>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="add_customer">
+
+            <input name="name" placeholder="Customer Name" required>
+            <input name="phone" placeholder="Phone Number" maxlength="10" required>
+            <input name="city" placeholder="City" required>
+
+            <button>Add Customer</button>
+        </form>
+    </section>
+
+
+    <section>
+        <h2>Add New Product</h2>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="add_product">
+
+            <input name="product_name" placeholder="Product Name" required>
+            <input name="category" placeholder="Category" required>
+
+            <input type="number" name="price"
+                   placeholder="Price" min="0.01" step="0.01" required>
+
+            <input type="number" name="stock"
+                   placeholder="Opening Stock" min="1" required>
+
+            <button>Add Product</button>
+        </form>
+    </section>
+
+
+    <section>
+        <h2>Update Stock</h2>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="update_stock">
+
+            <select name="product_id" required>
+                <option value="">Select Product</option>
+                {{PRODUCT_OPTIONS}}
+            </select>
+
+            <input type="number" name="new_stock"
+                   placeholder="Enter New Total Stock" min="0" required>
+
+            <button>Update Stock</button>
+        </form>
+    </section>
+
+
+    <section>
+        <h2>Record Sale</h2>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="add_sale">
+
+            <select name="customer_id" required>
+                <option value="">Select Customer</option>
+                {{CUSTOMER_OPTIONS}}
+            </select>
+
+            <select name="product_id" required>
+                <option value="">Select Product</option>
+                {{PRODUCT_OPTIONS}}
+            </select>
+
+            <input type="number" name="quantity"
+                   placeholder="Quantity" min="1" required>
+
+            <button>Record Sale</button>
+        </form>
+    </section>
+
+
+    <section>
+        <h2>Customer Records</h2>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                </tr>
+                {{CUSTOMER_ROWS}}
+            </table>
+        </div>
+    </section>
+
+
+    <section>
+        <h2>Product Inventory</h2>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </tr>
+                {{PRODUCT_ROWS}}
+            </table>
+        </div>
+    </section>
+
+
+    <section>
+        <h2>Previous Sales History</h2>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+                {{SALES_ROWS}}
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Sales Insight | Sales and Inventory Management</p>
+</footer>
+
+</body>
+</html>
